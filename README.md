@@ -34,10 +34,11 @@ You supply:
 | `maxTrainingCells` | int | 100000 | 1000-200000 | Training cells sampled when more remain |
 | `freezeEncoder` | bool | false | | Keep the gene and value embeddings fixed |
 
-**Do not sweep `validationFraction` or `maxTrainingCells`.** They change which cells are validated or trained on, so runs
-that differ in them are scored on different data and their scores are not comparable. (`tm.log_dataset` records both sets;
-Experiments ranks only runs that report the same validation set.) The platform makes every numeric setting sweepable and
-cannot be told otherwise.
+**Do not sweep `validationFraction`.** It chooses which cells are validated (the split uses a fixed seed), so runs that differ in
+it are scored on different cells and their scores are not comparable. `maxTrainingCells` only thins the training cells: the
+validation cells are drawn first and do not change with it, so it can be swept (the cap keeps each cell type's share, at least
+one cell of every type, as in the built-in tool). (`tm.log_dataset` records both sets; Experiments ranks only runs that report
+the same validation set.) The platform makes every numeric setting sweepable and cannot be told otherwise.
 
 A default run (10 epochs, 100,000 cells) is about 15 hours on an L40S, inside the 24 h limit. As in the built-in tool, a
 job whose training cells x epochs exceed 2,000,000 is refused with a message.
