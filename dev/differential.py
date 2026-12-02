@@ -3,8 +3,8 @@
 The built-in source is not in this repo (it is Tamarind-internal). Put the two pinned files in a directory:
 
     U=902329d6fde8543587ff656785029af3b68cfbf8
-    git -C ~/tamarind-repos/tamarind-utils show $U:run_scripts/run_scgpt.py      > /tmp/builtin/run_scgpt.py
-    git -C ~/tamarind-repos/tamarind-utils show $U:run_scripts/singlecell_io.py  > /tmp/builtin/singlecell_io.py
+    git -C <tamarind-utils clone> show ${U}:run_scripts/run_scgpt.py      > /tmp/builtin/run_scgpt.py
+    git -C <tamarind-utils clone> show ${U}:run_scripts/singlecell_io.py  > /tmp/builtin/singlecell_io.py
     TAMARIND_SC_VIEWER_STORE=0 python dev/differential.py /tmp/builtin
 
 It trains the built-in twice and this repo once with the same settings, and compares every epoch's train and
