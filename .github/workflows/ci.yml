@@ -1,0 +1,27 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: lint
+        run: uvx ruff check --line-length 120 .
+      - name: validate the custom-tool folder (local, no auth)
+        run: uvx --from tamarind-cli==0.7.1 tamarind --json custom-tools validate .
+      - name: unit and smoke tests (CPU, no Docker, no GPU, random-weight checkpoint generated in the test)
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/venv"
+          uv pip install --python "$RUNNER_TEMP/venv/bin/python" \
+            --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu \
+            -r requirements-ci.txt \
+            https://github.com/Tamarind-Bio/tamarind-cli/archive/23aa8b33d5e0af24c53518a4eb9739329696eecf.tar.gz
+          # the scGPT package without its dependency list, as the image installs it
+          uv pip install --python "$RUNNER_TEMP/venv/bin/python" --no-deps \
+            https://github.com/bowang-lab/scGPT/archive/cebd6fae655b9c585a4807daa3ac31bb764f06b4.tar.gz
+          NUMBA_CACHE_DIR="$RUNNER_TEMP/numba" "$RUNNER_TEMP/venv/bin/python" -m pytest tests -q
