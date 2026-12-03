@@ -106,3 +106,30 @@ def test_input_errors_leave_with_the_marker_and_exit_2(workspace, monkeypatch, c
         train.main()
     assert exc.value.code == 2
     assert "TamarindInputError: " in capsys.readouterr().err
+
+
+def test_reported_datasets_identify_the_data_not_only_the_cell_ids(workspace, monkeypatch):
+    """Experiments ranks runs that report the same validation hash. Cell ids alone are no identity (10x barcodes repeat
+    across files; a file edited in place keeps them), so the hash must move with the counts and with the labels."""
+    import anndata
+
+    import train
+
+    def hashes(name, counts):
+        run = workspace["tmp"] / name
+        run.mkdir()
+        fixtures.env(monkeypatch, workspace["weights"], run, counts, epochs=1, batchSize=16, validationFraction=0.25)
+        train.main()
+        return {r["role"]: r["hash"] for r in _records(run / "datasets.jsonl")}
+
+    other_counts = fixtures.write_counts(workspace["tmp"] / "other.h5ad", seed=1)  # the same cell ids and cell types
+    relabelled = anndata.read_h5ad(workspace["counts"])  # the same cells and counts; new names in the same sort order
+    relabelled.obs["cell_type"] = relabelled.obs["cell_type"].map({"alpha": "a1", "beta": "b1", "gamma": "g1"})
+    relabelled.write_h5ad(workspace["tmp"] / "relabelled.h5ad")
+
+    base = hashes("base", workspace["counts"])
+    assert hashes("again", workspace["counts"]) == base, "the same data is the same dataset"
+    for kind, counts in (("counts", other_counts), ("labels", workspace["tmp"] / "relabelled.h5ad")):
+        changed = hashes(kind, counts)
+        assert changed["validation"] != base["validation"], f"validation hash ignores changed {kind}"
+        assert changed["train"] != base["train"], f"train hash ignores changed {kind}"

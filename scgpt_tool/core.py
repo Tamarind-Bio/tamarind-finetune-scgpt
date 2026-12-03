@@ -375,6 +375,26 @@ def split_labels(labels, validation_fraction, max_cells, seed=SEED):
     return np.sort(train), np.sort(valid)
 
 
+def split_rows(obs, labels, cells, idx):
+    """The rows tm.log_dataset fingerprints for the cells at `idx` (the dataset a run reports to Experiments).
+
+    One row per cell: its id, its label and a sha256 of its tokens (gene ids and binned values, the input the model is trained
+    and scored on). A cell id alone is no identity: 10x barcodes repeat across files, and a file whose counts or annotations
+    changed keeps its ids. A DataFrame's index is not fingerprinted, so the id is a column.
+    """
+    import hashlib
+
+    rows = []
+    for i in idx:
+        ids, values = cells[i]
+        rows.append({
+            "cell_id": str(obs.index[i]),
+            "label": str(labels.iloc[i]),
+            "tokens": hashlib.sha256(ids.tobytes() + values.tobytes()).hexdigest(),
+        })
+    return pd.DataFrame(rows, columns=["cell_id", "label", "tokens"])
+
+
 def cap_per_class(idx, y, max_cells, seed=SEED):
     """max_cells of idx, in proportion to each class's share but never dropping a class."""
     rng = np.random.default_rng(seed)
@@ -648,10 +668,10 @@ def train(*, counts_file, label_column, checkpoint, gene_column, counts_layer, h
             "(about 15 hours of training); lower the epochs or the maximum training cells."
         )
     print(f"Training on {len(train_idx):,} cells, validating on {len(valid_idx):,}; {len(classes)} cell types", flush=True)
-    # Which cells were trained and validated on, by cell id (a DataFrame's index is not fingerprinted).
-    ids = pd.DataFrame({"cell_id": obs.index.astype(str)})
-    tm_track.log_dataset_safe(ids.iloc[train_idx], "train", name="scgpt train cells", key="cell_id")
-    tm_track.log_dataset_safe(ids.iloc[valid_idx], "validation", name="scgpt validation cells", key="cell_id")
+    # Which cells were trained and validated on: each by id, label and a digest of the tokens the model sees, so two files
+    # that reuse cell ids (10x barcodes) or one whose counts or annotations changed are not reported as the same set.
+    tm_track.log_dataset_safe(split_rows(obs, labels, cells, train_idx), "train", name="scgpt train cells")
+    tm_track.log_dataset_safe(split_rows(obs, labels, cells, valid_idx), "validation", name="scgpt validation cells")
 
     model = build_model(args, vocab, n_cls=len(classes), do_mvc=False)
     load_pretrained(model, os.path.join(spec["path"], "best_model.pt"))
