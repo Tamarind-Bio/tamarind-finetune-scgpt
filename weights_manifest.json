@@ -1,0 +1,162 @@
+{
+  "whole-human": {
+    "dir": "scGPT_human",
+    "repo": "perturblab/scgpt-human",
+    "revision": "571a0445d68fa48381f863ff75dd4f6d0eae3dfc",
+    "drive_folder": "https://drive.google.com/drive/folders/1oWh_-ZRdhtoGQ2Fw24HP41FgLoomVo-y",
+    "files": {
+      "args.json": {
+        "size": 1576,
+        "sha256": "4d03b3ea64dc28135279ee2317b9bdb1c18d8d91f127f3949f08833736e0ebed"
+      },
+      "best_model.pt": {
+        "size": 205385258,
+        "sha256": "6cb5d451ab5c4b33eb673adbe4fddc61d2389df1b89b7651a9fe2e557572b922"
+      },
+      "vocab.json": {
+        "size": 1317639,
+        "sha256": "acca93d114ca62c3f0f50debbd23e8c87f0714f4737764454f6b2b13f2e8580f"
+      }
+    }
+  },
+  "continual-pretrained": {
+    "dir": "scGPT_CP",
+    "repo": "perturblab/scgpt-continual-pretrained",
+    "revision": "d3a69111d4b7284b8249289a7a006a547d022fd1",
+    "drive_folder": "https://drive.google.com/drive/folders/1_GROJTzXiAV8HB4imruOTk6PEGuNOcgB",
+    "files": {
+      "args.json": {
+        "size": 1779,
+        "sha256": "c8d091800352569b18c5aef08380f97159cbade015d14e7cf833e69f0c683f98"
+      },
+      "best_model.pt": {
+        "size": 207861754,
+        "sha256": "ad0252a1971e0cd619b7116dbab3177432236c4537225d54280a2aa7e5fe402a"
+      },
+      "vocab.json": {
+        "size": 1317639,
+        "sha256": "ee2b2c90158eedb97c2318e49abaaed0a02c6fdf7e3f7ca6a821906413c4d2a4"
+      }
+    }
+  },
+  "blood": {
+    "dir": "scGPT_blood",
+    "repo": "perturblab/scgpt-blood",
+    "revision": "f750d986d871e2f0d3ed5925a2c2e746d0be2372",
+    "drive_folder": "https://drive.google.com/drive/folders/1kkug5C7NjvXIwQGGaGoqXTk_Lb_pDrBU",
+    "files": {
+      "args.json": {
+        "size": 1194,
+        "sha256": "1e7f50dd1229e9901a330e6ca1b6d1810748bfe37bca396a30407f742f50942c"
+      },
+      "best_model.pt": {
+        "size": 155981354,
+        "sha256": "56e68896b1b4e8c708b695f1a60bb7560e08952ea76842f695109737beaeeb41"
+      },
+      "vocab.json": {
+        "size": 761427,
+        "sha256": "9b8df99caf1da1d58f0b7c7f871c64b75f2c5fba256d1f18fe14b29c4529e64c"
+      }
+    }
+  },
+  "brain": {
+    "dir": "scGPT_brain",
+    "repo": "perturblab/scgpt-brain",
+    "revision": "424777ef9115afa91fcfc660df6ffbbc25b5d327",
+    "drive_folder": "https://drive.google.com/drive/folders/1vf1ijfQSk7rGdDGpBntR5bi5g6gNt-Gx",
+    "files": {
+      "args.json": {
+        "size": 1335,
+        "sha256": "b70ba21e2428535a002b2a6577421f099d82a518ba1c3aebd6d741e4fafaa807"
+      },
+      "best_model.pt": {
+        "size": 205385258,
+        "sha256": "bf2cf7dce9867f8174ad5186c0692d5a8fed41786ab44f4a3f9b736e066dbff8"
+      },
+      "vocab.json": {
+        "size": 1317639,
+        "sha256": "ee2b2c90158eedb97c2318e49abaaed0a02c6fdf7e3f7ca6a821906413c4d2a4"
+      }
+    }
+  },
+  "heart": {
+    "dir": "scGPT_heart",
+    "repo": "perturblab/scgpt-heart",
+    "revision": "d481c00df232899cd8a3d8367f59e0123d473e7c",
+    "drive_folder": "https://drive.google.com/drive/folders/1GcgXrd7apn6y4Ze_iSCncskX3UsWPY2r",
+    "files": {
+      "args.json": {
+        "size": 1336,
+        "sha256": "792ca723b7ea4f79e60e8272c0259c38f97b796abdc812060d2426385643abd6"
+      },
+      "best_model.pt": {
+        "size": 205385258,
+        "sha256": "23b4c43f403a4069e3acaa2a11c9a7be971b14e3c363739a6c4d24651c3feee7"
+      },
+      "vocab.json": {
+        "size": 1317639,
+        "sha256": "acca93d114ca62c3f0f50debbd23e8c87f0714f4737764454f6b2b13f2e8580f"
+      }
+    }
+  },
+  "lung": {
+    "dir": "scGPT_lung",
+    "repo": "perturblab/scgpt-lung",
+    "revision": "d236c8ccd0f540008855b85fad0e1b81ad7a7488",
+    "drive_folder": "https://drive.google.com/drive/folders/16A1DJ30PT6bodt4bWLa4hpS7gbWZQFBG",
+    "files": {
+      "args.json": {
+        "size": 1334,
+        "sha256": "41737d1d4a5040bbeec1672a6132a56bec9bf5edb519d1178bbf48d77b1a4834"
+      },
+      "best_model.pt": {
+        "size": 205385258,
+        "sha256": "e77e6c04982bd58209803952b594a5e34e7b65452c0346f0cf9fa3983a96c60f"
+      },
+      "vocab.json": {
+        "size": 1317639,
+        "sha256": "acca93d114ca62c3f0f50debbd23e8c87f0714f4737764454f6b2b13f2e8580f"
+      }
+    }
+  },
+  "kidney": {
+    "dir": "scGPT_kidney",
+    "repo": "perturblab/scgpt-kidney",
+    "revision": "c4877c031a20e482a030675c569b7c7abd0a0a20",
+    "drive_folder": "https://drive.google.com/drive/folders/1S-1AR65DF120kNFpEbWCvRHPhpkGK3kK",
+    "files": {
+      "args.json": {
+        "size": 1338,
+        "sha256": "3cda42ef4ffdc5cf323896de339ee69ccdbcc220d001e1d8603d95e9f09ed37d"
+      },
+      "best_model.pt": {
+        "size": 205385258,
+        "sha256": "a6dea2d4dd7634e140da191eb880b8ff2dd6738e2e28e8731176ff2fb1744413"
+      },
+      "vocab.json": {
+        "size": 1317639,
+        "sha256": "acca93d114ca62c3f0f50debbd23e8c87f0714f4737764454f6b2b13f2e8580f"
+      }
+    }
+  },
+  "pan-cancer": {
+    "dir": "scGPT_pancancer",
+    "repo": "perturblab/scgpt-pan-cancer",
+    "revision": "3088d4ebc4c38e7cb6462fb5e9eabf0c49b2c1e1",
+    "drive_folder": "https://drive.google.com/drive/folders/13QzLHilYUd0v3HTwa_9n4G4yEF-hdkqa",
+    "files": {
+      "args.json": {
+        "size": 1378,
+        "sha256": "f8e5b9e60df4d105718aba88f1e12943add596e203e5291ef74b5320492d8ef4"
+      },
+      "best_model.pt": {
+        "size": 205385258,
+        "sha256": "9192da0a69b99f7904c2074a7ecec92c11424a5839ae486774b9b0e095c0b300"
+      },
+      "vocab.json": {
+        "size": 1317639,
+        "sha256": "ee2b2c90158eedb97c2318e49abaaed0a02c6fdf7e3f7ca6a821906413c4d2a4"
+      }
+    }
+  }
+}

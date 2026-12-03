@@ -1,0 +1,65 @@
+{
+  "displayName": "scGPT Cell Type Classifier (fine-tune)",
+  "description": "Fine-tune scGPT to classify the cell types of your own labelled single-cell RNA-seq data. Watch the training and validation curves live, compare runs, and use the trained model to label new count matrices (labels, confidence, embedding, UMAP). Human cells only.",
+  "gpuType": "L40S",
+  "memory": "48Gi",
+  "cpu": 4,
+  "estTime": "0:40:00",
+  "tags": [
+    "single-cell",
+    "scrna-seq",
+    "cell-type-annotation",
+    "foundation-model"
+  ],
+  "inputs": [
+    {
+      "name": "countsFile",
+      "type": "file",
+      "extension": [
+        "h5ad"
+      ],
+      "required": true,
+      "displayName": "Count Matrix",
+      "descr": "Single-cell RNA-seq counts from human cells as an .h5ad file, with each cell's type in the cell table (obs). Up to 5 GB and 200,000 cells."
+    },
+    {
+      "name": "labelColumn",
+      "type": "text",
+      "required": true,
+      "displayName": "Cell Type Column",
+      "descr": "Name of the column in the cell table (obs) that holds each cell's type. Cells with no value are left out of training. You need 2 to 500 cell types, each with at least 5 cells."
+    },
+    {
+      "name": "baseCheckpoint",
+      "type": "dropdown",
+      "options": [
+        "whole-human",
+        "continual-pretrained",
+        "blood",
+        "brain",
+        "heart",
+        "lung",
+        "kidney",
+        "pan-cancer"
+      ],
+      "default": "whole-human",
+      "required": false,
+      "displayName": "Pretrained Model",
+      "descr": "Pretrained scGPT model to start from. whole-human suits most data; continual-pretrained is tuned for embeddings; the tissue models (blood, brain, heart, lung, kidney, pan-cancer) can do better on data from that tissue."
+    },
+    {
+      "name": "geneColumn",
+      "type": "text",
+      "required": false,
+      "displayName": "Gene ID Column",
+      "descr": "Name of the column in the gene table (var) that holds gene symbols or Ensembl IDs. Leave blank to use the gene names."
+    },
+    {
+      "name": "countsLayer",
+      "type": "text",
+      "required": false,
+      "displayName": "Counts Layer",
+      "descr": "Name of the layer that holds raw counts. Leave blank to look in X, then in a layer named counts, then in .raw."
+    }
+  ]
+}
