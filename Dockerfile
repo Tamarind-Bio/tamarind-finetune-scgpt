@@ -15,7 +15,7 @@ RUN pip install \
     && pip install --no-deps \
         https://github.com/bowang-lab/scGPT/archive/cebd6fae655b9c585a4807daa3ac31bb764f06b4.tar.gz \
     && pip install \
-        https://github.com/Tamarind-Bio/tamarind-cli/archive/23aa8b33d5e0af24c53518a4eb9739329696eecf.tar.gz
+        https://github.com/Tamarind-Bio/tamarind-cli/archive/c8aca7ebf7a488032334caa7f3eb719caeb75183.tar.gz
 
 # Base checkpoints (8) and the Ensembl-to-symbol gene table, baked OUTSIDE /app (uploaded source replaces /app).
 # Every file is pinned to a commit / URL and verified against a sha256 (weights_manifest.json, bake_weights.py).
